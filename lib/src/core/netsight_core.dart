@@ -34,6 +34,9 @@ class NetSightCore {
   /// Flag used to determine whether is inspector opened
   bool _isInspectorOpened = false;
 
+  /// Notifies listeners when the inspector opens or closes.
+  final ValueNotifier<bool> inspectorOpenedListenable = ValueNotifier(false);
+
   late final ReplayService _replayService;
 
   late final NetSightTagService tagService;
@@ -100,6 +103,7 @@ class NetSightCore {
     _overlayService.remove();
     _configuration.notificationAdapter?.dispose();
     _unsubscribeFromCallChanges();
+    inspectorOpenedListenable.dispose();
   }
 
   /// Called when calls has been updated
@@ -136,9 +140,11 @@ class NetSightCore {
     }
     if (!_isInspectorOpened) {
       _isInspectorOpened = true;
+      inspectorOpenedListenable.value = true;
       _overlayService.markNeedsBuild();
       await Navigation.navigateToCallsList(core: this);
       _isInspectorOpened = false;
+      inspectorOpenedListenable.value = false;
       _overlayService.markNeedsBuild();
     }
   }

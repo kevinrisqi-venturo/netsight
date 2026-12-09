@@ -16,6 +16,9 @@ class NetSight {
     );
   }
 
+  /// The core this instance drives, for widgets such as `NetSightOverlayButton`.
+  NetSightCore get core => _netsightCore;
+
   /// Set custom navigation key. This will help if there's route library.
   void setNavigatorKey(GlobalKey<NavigatorState> navigatorKey) {
     _netsightCore.setNavigatorKey(navigatorKey);

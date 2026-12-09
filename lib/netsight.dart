@@ -19,3 +19,4 @@ export 'package:netsight/src/services/vm/netsight_vm_service.dart';
 export 'package:netsight/src/utils/netsight_parser.dart';
 export 'package:netsight/src/utils/utils.dart';
 export 'package:netsight/src/core/netsight_dio_adapter.dart';
+export 'package:netsight/src/ui/overlay/netsight_overlay_button.dart';

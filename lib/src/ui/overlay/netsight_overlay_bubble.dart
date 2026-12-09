@@ -7,12 +7,15 @@ import 'package:flutter/material.dart';
 
 /// Draggable floating overlay bubble displaying live NetSight statistics.
 /// Styled to match the NetSight HTTP Inspector design language.
-/// Automatically stays hidden until at least one HTTP call is recorded.
+/// Stays hidden until at least one HTTP call is recorded, unless [showWhenEmpty] is set.
 class NetSightOverlayBubble extends StatefulWidget {
   final Stream<List<NetSightHttpCall>> callsStream;
   final NetSightStorage storage;
   final VoidCallback onTap;
   final VoidCallback onDismiss;
+
+  /// Whether the bubble is shown before any call is recorded.
+  final bool showWhenEmpty;
 
   const NetSightOverlayBubble({
     super.key,
@@ -20,6 +23,7 @@ class NetSightOverlayBubble extends StatefulWidget {
     required this.storage,
     required this.onTap,
     required this.onDismiss,
+    this.showWhenEmpty = false,
   });
 
   @override
@@ -70,7 +74,7 @@ class _NetSightOverlayBubbleState extends State<NetSightOverlayBubble> {
             final stats = widget.storage.getStats();
 
             // Only show the bubble when at least one call has been recorded.
-            if (stats.total == 0) {
+            if (stats.total == 0 && !widget.showWhenEmpty) {
               return const SizedBox.shrink();
             }
 
