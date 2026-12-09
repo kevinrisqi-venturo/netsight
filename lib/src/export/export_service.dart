@@ -11,7 +11,7 @@ import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/loading_dialog.dart';
 import 'package:netsight/src/utils/curl.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class ExportService {
   static const String _fileName = "netsight_log";

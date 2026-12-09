@@ -3,7 +3,7 @@ import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/netsight_general_dialog.dart';
 import 'package:netsight/src/ui/common/theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class ExportFormatDialog extends StatelessWidget {
   const ExportFormatDialog({super.key});

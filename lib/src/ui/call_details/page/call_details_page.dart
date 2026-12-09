@@ -13,7 +13,7 @@ import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/page.dart';
 import 'package:netsight/src/ui/common/theme.dart';
 import 'package:collection/collection.dart' show IterableExtension;
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Call details page which displays 4 tabs: overview, request, response, error.
 class CallDetailsPage extends StatefulWidget {

@@ -4,7 +4,7 @@ import 'package:netsight/src/model/netsight_configuration.dart';
 import 'package:netsight/src/model/netsight_form_data_file.dart';
 import 'package:netsight/src/model/netsight_http_call.dart';
 import 'package:netsight/src/model/netsight_http_request.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

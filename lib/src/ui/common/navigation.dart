@@ -3,7 +3,7 @@ import 'package:netsight/src/model/netsight_http_call.dart';
 import 'package:netsight/src/ui/call_details/page/call_details_page.dart';
 import 'package:netsight/src/ui/calls_list/page/calls_list_page.dart';
 import 'package:netsight/src/ui/stats/stats_page.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Simple navigation helper class for NetSight.
 class Navigation {

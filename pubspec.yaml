@@ -13,7 +13,6 @@ dependencies:
   collection: ^1.19.1
   dio: ^5.7.0
   equatable: ">=2.0.7 <4.0.0"
-  material_ui: ^1.2.0
   package_info_plus: ">=9.0.0 <11.0.0"
   path_provider: ^2.1.5
   permission_handler: ^11.4.0

@@ -1,6 +1,6 @@
 import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/utils/netsight_parser.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

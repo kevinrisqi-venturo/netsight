@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:netsight/src/export/exporter.dart';
 import 'package:netsight/src/model/netsight_http_call.dart';
 import 'package:netsight/src/model/netsight_http_request.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:netsight/src/services/package_info/package_info_service.dart';
 
 class HarExporter implements Exporter {

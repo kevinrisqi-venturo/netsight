@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Widget which displays formatted text row. It allows to select the text.
 class CallListRow extends StatelessWidget {

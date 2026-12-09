@@ -8,7 +8,7 @@ import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/utils/netsight_parser.dart';
 import 'package:netsight/src/ui/common/scroll_behavior.dart';
 import 'package:netsight/src/ui/common/json_viewer.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Screen which displays information about call request: content, transfer,
 /// headers.

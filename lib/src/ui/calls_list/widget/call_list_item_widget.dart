@@ -4,7 +4,7 @@ import 'package:netsight/src/model/netsight_http_response.dart';
 import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 const int _endpointMaxLines = 10;
 const int _serverMaxLines = 5;

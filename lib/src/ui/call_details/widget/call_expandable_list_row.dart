@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Widget which displays expandable formatted row of text.
 class CallExpandableListRow extends StatelessWidget {

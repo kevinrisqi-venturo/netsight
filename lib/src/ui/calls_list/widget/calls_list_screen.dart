@@ -2,7 +2,7 @@ import 'package:netsight/src/model/netsight_http_call.dart';
 import 'package:netsight/src/ui/calls_list/model/calls_list_sort_option.dart';
 import 'package:netsight/src/ui/calls_list/widget/call_list_item_widget.dart';
 import 'package:netsight/src/ui/common/scroll_behavior.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Widget which displays calls list. It's hosted in tab in calls list page.
 class CallsListScreen extends StatelessWidget {

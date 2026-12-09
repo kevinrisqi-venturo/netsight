@@ -4,7 +4,7 @@ import 'package:netsight/src/model/netsight_http_response.dart';
 import 'package:netsight/src/ui/call_details/widget/call_response_screen.dart';
 import 'package:netsight/src/ui/common/xml_viewer.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../../utils/test_helper.dart';
 

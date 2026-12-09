@@ -19,7 +19,7 @@ import 'package:netsight/src/model/netsight_http_response.dart';
 import 'package:netsight/src/model/netsight_log.dart';
 import 'package:netsight/src/ui/common/navigation.dart';
 import 'package:netsight/src/services/shake_detector/shake_detector.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class NetSightCore {
   /// Configuration of NetSight

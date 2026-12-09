@@ -4,7 +4,7 @@ import 'package:netsight/src/export/export_service.dart';
 import 'package:netsight/src/export/text_exporter.dart';
 import 'package:netsight/src/model/export_result.dart';
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';

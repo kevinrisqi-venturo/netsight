@@ -2,7 +2,7 @@ import 'package:netsight/src/services/logger/netsight_logger.dart';
 import 'package:netsight/src/ui/calls_list/widget/empty_logs_widget.dart';
 import 'package:netsight/src/ui/calls_list/widget/log_list_widget.dart';
 import 'package:netsight/src/ui/calls_list/widget/raw_log_list_widget.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Screen hosted in calls list which displays logs list.
 class LogsScreen extends StatelessWidget {

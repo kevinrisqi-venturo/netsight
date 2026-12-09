@@ -8,7 +8,7 @@ import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/scroll_behavior.dart';
 import 'package:netsight/src/ui/common/theme.dart';
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// Widget which renders log list for calls list page.

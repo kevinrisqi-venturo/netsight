@@ -20,7 +20,7 @@ import 'package:netsight/src/ui/common/page.dart';
 import 'package:netsight/src/ui/calls_list/widget/logs_screen.dart';
 import 'package:netsight/src/ui/calls_list/widget/timeline_screen.dart';
 import 'package:netsight/src/ui/common/theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Page which displays list of calls caught by NetSight. It displays tab view
 /// where calls and logs can be inspected. It allows to sort calls, delete calls

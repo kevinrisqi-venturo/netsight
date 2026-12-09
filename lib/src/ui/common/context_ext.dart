@@ -1,6 +1,6 @@
 import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/core/translations.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Extension for [BuildContext].
 extension ContextExt on BuildContext {

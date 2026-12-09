@@ -1,14 +1,14 @@
 import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/page.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// General dialogs used in NetSight.
 class NetSightGeneralDialog {
   /// Helper method to show dialogs safely in NetSight.
   /// Uses [showGeneralDialog] wrapped in [BasePage] so that [MaterialLocalizations]
   /// and [Directionality] are always available, regardless of whether the host app
-  /// uses package:flutter/material.dart or package:material_ui.
+  /// uses package:flutter/material.dart or another Material implementation.
   static Future<T?> showNetSightDialog<T>({
     required BuildContext context,
     required WidgetBuilder builder,

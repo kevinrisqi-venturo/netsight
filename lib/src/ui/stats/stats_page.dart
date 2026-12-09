@@ -8,7 +8,7 @@ import 'package:netsight/src/ui/common/navigation.dart';
 import 'package:netsight/src/ui/common/theme.dart';
 import 'package:netsight/src/utils/num_comparison.dart';
 import 'package:netsight/src/ui/calls_list/widget/call_list_item_widget.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// General stats page for currently caught HTTP calls.
 class StatsPage extends StatefulWidget {

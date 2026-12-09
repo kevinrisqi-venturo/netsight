@@ -10,7 +10,7 @@ import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/utils/netsight_parser.dart';
 import 'package:netsight/src/utils/curl.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:netsight/src/services/package_info/package_info_service.dart';
 
 class TextExporter implements Exporter {

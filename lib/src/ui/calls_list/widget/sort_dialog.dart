@@ -2,7 +2,7 @@ import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/calls_list/model/calls_list_sort_option.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Dialog which can be used to sort netsight calls.
 class SortDialog extends StatelessWidget {

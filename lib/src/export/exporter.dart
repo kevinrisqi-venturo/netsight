@@ -1,5 +1,5 @@
 import 'package:netsight/src/model/netsight_http_call.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 abstract interface class Exporter {
   /// Returns the file extension this exporter produces (e.g. 'txt', 'har').

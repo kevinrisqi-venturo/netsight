@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class TestHelper {
   /// Wraps [child] in a [MaterialApp] with material localizations and [Scaffold]

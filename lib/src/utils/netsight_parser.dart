@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Body parser utility used to parsing body data.
 class NetSightParser {

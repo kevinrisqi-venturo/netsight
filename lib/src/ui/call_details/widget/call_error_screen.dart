@@ -4,7 +4,7 @@ import 'package:netsight/src/ui/call_details/widget/call_expandable_list_row.dar
 import 'package:netsight/src/ui/call_details/widget/call_list_row.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
 import 'package:netsight/src/ui/common/scroll_behavior.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Call error screen which displays info on HTTP call error.
 class CallErrorScreen extends StatelessWidget {

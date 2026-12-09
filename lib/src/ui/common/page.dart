@@ -1,6 +1,6 @@
 import 'package:netsight/src/core/netsight_core.dart';
 import 'package:netsight/src/ui/common/theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Common page widget which is used across NetSight pages.
 class BasePage extends StatelessWidget {

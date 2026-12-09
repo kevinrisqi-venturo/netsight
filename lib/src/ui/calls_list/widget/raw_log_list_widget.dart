@@ -2,7 +2,7 @@ import 'package:netsight/src/model/translation.dart';
 import 'package:netsight/src/ui/calls_list/widget/empty_logs_widget.dart';
 import 'package:netsight/src/ui/calls_list/widget/error_logs_widget.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// Widget which displays raw logs list (logs collected with ADB).

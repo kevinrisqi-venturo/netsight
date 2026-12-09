@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:netsight/src/core/netsight_core.dart';
 import 'package:netsight/src/model/netsight_http_call.dart';
 import 'package:netsight/src/ui/common/theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class TimelineScreen extends StatefulWidget {
   final NetSightCore netsightCore;
