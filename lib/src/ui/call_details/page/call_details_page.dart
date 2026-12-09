@@ -10,10 +10,22 @@ import 'package:netsight/src/ui/call_details/widget/call_overview_screen.dart';
 import 'package:netsight/src/ui/call_details/widget/call_request_screen.dart';
 import 'package:netsight/src/ui/call_details/widget/call_response_screen.dart';
 import 'package:netsight/src/ui/common/context_ext.dart';
+import 'package:netsight/src/ui/common/netsight_copy_helper.dart';
 import 'package:netsight/src/ui/common/page.dart';
+import 'package:netsight/src/utils/netsight_copy_utils.dart';
 import 'package:netsight/src/ui/common/theme.dart';
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:material_ui/material_ui.dart';
+
+enum _CopyAction {
+  fullUrl,
+  baseUrl,
+  endpoint,
+  curl,
+  request,
+  response,
+  entireCall,
+}
 
 /// Call details page which displays 4 tabs: overview, request, response, error.
 class CallDetailsPage extends StatefulWidget {
@@ -38,57 +50,128 @@ class _NetSightCallDetailsPageState extends State<CallDetailsPage>
       child: StreamBuilder<List<NetSightHttpCall>>(
         stream: widget.core.callsStream,
         initialData: [widget.call],
-        builder: (context, AsyncSnapshot<List<NetSightHttpCall>> callsSnapshot) {
-          if (callsSnapshot.hasData && !callsSnapshot.hasError) {
-            final NetSightHttpCall? call = callsSnapshot.data?.firstWhereOrNull(
-              (NetSightHttpCall snapshotCall) => snapshotCall.id == widget.call.id,
-            );
-            if (call != null) {
-              return DefaultTabController(
-                length: 4,
-                child: Scaffold(
-                  appBar: AppBar(
-                    bottom: TabBar(
-                      indicatorColor: NetSightAppTheme.lightRed,
-                      tabs: NetSightCallDetailsTabItem.values.map((item) {
-                        return Tab(
-                          icon: _getTabIcon(item: item),
-                          text: _getTabName(item: item),
-                        );
-                      }).toList(),
+        builder:
+            (context, AsyncSnapshot<List<NetSightHttpCall>> callsSnapshot) {
+              if (callsSnapshot.hasData && !callsSnapshot.hasError) {
+                final NetSightHttpCall? call = callsSnapshot.data
+                    ?.firstWhereOrNull(
+                      (NetSightHttpCall snapshotCall) =>
+                          snapshotCall.id == widget.call.id,
+                    );
+                if (call != null) {
+                  return DefaultTabController(
+                    length: 4,
+                    child: Scaffold(
+                      appBar: AppBar(
+                        actions: [
+                          PopupMenuButton<_CopyAction>(
+                            icon: const Icon(Icons.copy),
+                            tooltip: context.i18n(TranslationKey.copyAction),
+                            onSelected: (action) =>
+                                _onCopySelected(context, action),
+                            itemBuilder: (context) => [
+                              for (final action in _CopyAction.values)
+                                PopupMenuItem<_CopyAction>(
+                                  value: action,
+                                  child: Text(_copyActionLabel(action)),
+                                ),
+                            ],
+                          ),
+                        ],
+                        bottom: TabBar(
+                          indicatorColor: NetSightAppTheme.lightRed,
+                          tabs: NetSightCallDetailsTabItem.values.map((item) {
+                            return Tab(
+                              icon: _getTabIcon(item: item),
+                              text: _getTabName(item: item),
+                            );
+                          }).toList(),
+                        ),
+                        title: Text(
+                          '${context.i18n(TranslationKey.netsight)} -'
+                          ' ${context.i18n(TranslationKey.callDetails)}',
+                        ),
+                      ),
+                      body: ValueListenableBuilder(
+                        valueListenable: widget.core.visibility,
+                        builder: (context, _, _) => TabBarView(
+                          children: [
+                            CallOverviewScreen(
+                              call: widget.call,
+                              visibility: widget.core.visibility,
+                            ),
+                            CallRequestScreen(
+                              call: widget.call,
+                              visibility: widget.core.visibility,
+                            ),
+                            CallResponseScreen(
+                              call: widget.call,
+                              visibility: widget.core.visibility,
+                            ),
+                            CallErrorScreen(call: widget.call),
+                          ],
+                        ),
+                      ),
+                      floatingActionButton: CallDetailsFab(
+                        call: widget.call,
+                        core: widget.core,
+                      ),
                     ),
-                    title: Text(
-                      '${context.i18n(TranslationKey.netsight)} -'
-                      ' ${context.i18n(TranslationKey.callDetails)}',
-                    ),
-                  ),
-                  body: TabBarView(
-                    children: [
-                      CallOverviewScreen(call: widget.call),
-                      CallRequestScreen(call: widget.call),
-                      CallResponseScreen(call: widget.call),
-                      CallErrorScreen(call: widget.call),
-                    ],
-                  ),
-                  floatingActionButton: CallDetailsFab(
-                    call: widget.call,
-                    core: widget.core,
-                  ),
-                ),
-              );
-            }
-          }
+                  );
+                }
+              }
 
-          return Center(
-            child: Text(context.i18n(TranslationKey.callDetailsEmpty)),
-          );
-        },
+              return Center(
+                child: Text(context.i18n(TranslationKey.callDetailsEmpty)),
+              );
+            },
       ),
     );
   }
 
-  /// Called when share button has been pressed. It encodes the [widget.call]
-  /// and tries to invoke system action to share it.
+  void _onCopySelected(BuildContext context, _CopyAction action) {
+    final effective = widget.core.visibility.effective;
+    final text = switch (action) {
+      _CopyAction.fullUrl => NetSightCopyUtils.fullUrl(
+        call,
+        visibility: effective,
+      ),
+      _CopyAction.baseUrl => NetSightCopyUtils.baseUrl(
+        call,
+        visibility: effective,
+      ),
+      _CopyAction.endpoint => NetSightCopyUtils.endpoint(
+        call,
+        visibility: effective,
+      ),
+      _CopyAction.curl => NetSightCopyUtils.curl(call, visibility: effective),
+      _CopyAction.request => NetSightCopyUtils.request(
+        call,
+        visibility: effective,
+      ),
+      _CopyAction.response => NetSightCopyUtils.response(
+        call,
+        visibility: effective,
+      ),
+      _CopyAction.entireCall => NetSightCopyUtils.wholeCall(
+        call,
+        visibility: effective,
+      ),
+    };
+    NetSightCopyHelper.copy(context, text, _copyActionLabel(action));
+  }
+
+  String _copyActionLabel(_CopyAction action) {
+    return switch (action) {
+      _CopyAction.fullUrl => context.i18n(TranslationKey.copyFullUrl),
+      _CopyAction.baseUrl => context.i18n(TranslationKey.copyBaseUrl),
+      _CopyAction.endpoint => context.i18n(TranslationKey.copyEndpoint),
+      _CopyAction.curl => context.i18n(TranslationKey.copyCurl),
+      _CopyAction.request => context.i18n(TranslationKey.copyRequest),
+      _CopyAction.response => context.i18n(TranslationKey.copyResponse),
+      _CopyAction.entireCall => context.i18n(TranslationKey.copyEntireCall),
+    };
+  }
 
   /// Get tab name based on [item] type.
   String _getTabName({required NetSightCallDetailsTabItem item}) {

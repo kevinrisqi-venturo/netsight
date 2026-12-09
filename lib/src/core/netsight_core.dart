@@ -1,5 +1,6 @@
 import 'dart:async' show FutureOr, StreamSubscription;
 
+import 'package:netsight/src/services/logger/netsight_console_printer.dart';
 import 'package:netsight/src/services/storage/netsight_storage.dart';
 import 'package:netsight/src/utils/utils.dart';
 import 'package:netsight/src/export/exporter.dart';
@@ -10,6 +11,8 @@ import 'package:netsight/src/services/tag/netsight_tag_service.dart';
 import 'package:netsight/src/services/duplicate/netsight_duplicate_detector.dart';
 import 'package:netsight/src/services/overlay/netsight_overlay_service.dart';
 import 'package:netsight/src/services/redaction/netsight_redaction_service.dart';
+import 'package:netsight/src/services/visibility/netsight_visibility_service.dart';
+import 'package:netsight/src/core/netsight_visibility_controller.dart';
 import 'package:netsight/src/services/vm/netsight_vm_service.dart';
 import 'package:netsight/src/model/netsight_configuration.dart';
 import 'package:netsight/src/model/export_result.dart';
@@ -45,6 +48,11 @@ class NetSightCore {
 
   late final NetSightRedactionService _redactionService;
 
+  late final NetSightVisibilityService _visibilityService;
+
+  /// Runtime visibility toggles used by the inspector UI.
+  late final NetSightVisibilityController visibility;
+
   /// Creates netsight core instance
   NetSightCore({required NetSightConfiguration configuration}) {
     _configuration = configuration;
@@ -52,6 +60,10 @@ class NetSightCore {
     tagService = NetSightTagService();
     _overlayService = NetSightOverlayService();
     _redactionService = NetSightRedactionService(configuration: _configuration);
+    _visibilityService = NetSightVisibilityService(
+      visibility: _configuration.visibility,
+    );
+    visibility = NetSightVisibilityController(_configuration.visibility);
 
     _subscribeToCallChanges();
 
@@ -103,6 +115,7 @@ class NetSightCore {
     _overlayService.remove();
     _configuration.notificationAdapter?.dispose();
     _unsubscribeFromCallChanges();
+    visibility.dispose();
     inspectorOpenedListenable.dispose();
   }
 
@@ -164,6 +177,7 @@ class NetSightCore {
       );
     }
     _redactionService.redactCall(call);
+    _visibilityService.hideCall(call);
     return _configuration.netsightStorage.addCall(call);
   }
 
@@ -174,7 +188,20 @@ class NetSightCore {
   /// Add response to existing netsight http call
   FutureOr<void> addResponse(NetSightHttpResponse response, int requestId) {
     _redactionService.redactResponse(response);
-    return _configuration.netsightStorage.addResponse(response, requestId);
+    _visibilityService.hideResponse(response);
+    final result = _configuration.netsightStorage.addResponse(
+      response,
+      requestId,
+    );
+
+    if (_configuration.consoleLogging.enabled) {
+      final call = selectCall(requestId);
+      if (call != null) {
+        NetSightConsolePrinter.printCall(call, _configuration.consoleLogging);
+      }
+    }
+
+    return result;
   }
 
   /// Remove all calls from calls subject
@@ -190,7 +217,8 @@ class NetSightCore {
       _configuration.netsightStorage.callsStream;
 
   /// Returns all stored HTTP calls.
-  List<NetSightHttpCall> getCalls() => _configuration.netsightStorage.getCalls();
+  List<NetSightHttpCall> getCalls() =>
+      _configuration.netsightStorage.getCalls();
 
   /// Export all calls using [exporter].
   Future<ExportResult> exportCalls({
@@ -212,7 +240,8 @@ class NetSightCore {
   void addLog(NetSightLog log) => _configuration.netsightLogger.add(log);
 
   /// Adds list of logs to NetSight logger
-  void addLogs(List<NetSightLog> logs) => _configuration.netsightLogger.addAll(logs);
+  void addLogs(List<NetSightLog> logs) =>
+      _configuration.netsightLogger.addAll(logs);
 
   /// Returns flag which determines whether inspector is opened
   bool get isInspectorOpened => _isInspectorOpened;

@@ -30,6 +30,114 @@ netsight.addAdapter(dioAdapter);
 final dio = Dio()..interceptors.add(dioAdapter);
 ```
 
+## Filtering calls
+
+The inspector's filter icon in the calls-list app bar opens a dialog with
+multi-select HTTP method (including `Other`) and status groups
+(`Pending`, `1xx`–`5xx`, `Error/no response`), plus an "Only duplicates"
+switch. Filters combine with the search query and sort order; an active filter
+is marked with a badge, summarised in a dismissible row above the list, and an
+empty state is shown when nothing matches. An empty selection means no
+filtering. The filter applies alongside search and sort in the inspector tab.
+
+## Hiding sections
+
+`NetSightVisibilityConfig` discards whole sections at capture time, so hidden
+data never reaches storage, exports, sharing, or cURL commands. All flags
+default to `false` (show everything):
+
+```dart
+final netsight = NetSight(
+  configuration: NetSightConfiguration(
+    navigatorKey: navigatorKey,
+    visibility: const NetSightVisibilityConfig(
+      hideRequestHeaders: true,
+      hideRequestQueryParameters: true,
+      hideRequestCookies: true,
+      hideRequestFormData: true,
+      hideRequestBody: true,
+      hideResponseHeaders: true,
+      hideResponseBody: true,
+      hideResponseStatus: true,
+      hideResponseSize: true,
+      hideServer: true,
+      hideClient: true,
+      hideTag: true,
+    ),
+  ),
+);
+```
+
+The inspector's settings page (gear icon in the calls-list app bar) also has
+switches to hide sections in call details only. Those runtime switches keep the
+data stored; switch values configured at capture time are locked and marked
+`Hidden at capture time`.
+
+## Logger
+
+`NetSightLogger` keeps logs sorted by timestamp. Adding a log appends quickly
+when it is newer than the last entry and uses a binary search for out-of-order
+timestamps; every change emits a new unmodifiable list. `maximumSize` still
+rotates the oldest entry when the limit is reached.
+
+Use the level helpers instead of constructing `NetSightLog` manually:
+
+```dart
+final logger = netsight.core.configuration.netsightLogger;
+logger.d('Cache miss', tag: 'cache');
+logger.i('Signed in', tag: 'auth');
+logger.w('Slow response', tag: 'http', error: '1.8s');
+logger.e('Request failed', tag: 'dio', error: error, stackTrace: stackTrace);
+```
+
+`d`, `i`, `w` and `e` map to `DiagnosticLevel.debug`, `info`, `warning` and
+`error`. All of them accept an optional `tag`, `error` and `stackTrace`; the tag
+is shown as a chip in the Logger tab.
+
+The Logger tab supports multi-select level chips (debug, info, warning, error;
+all selected by default), case-insensitive search across message, tag and error
+text with highlighted matches, a visible/total count, clear, copy all visible,
+share visible, auto-scroll, and per-entry copy. Long-press copy is preserved.
+
+## Console logging
+
+Console printing is off by default. Opt in through `NetSightConsoleLogConfig`;
+it prints the redacted call after the response is recorded, so secrets already
+covered by NetSight redaction never reach the console:
+
+```dart
+final netsight = NetSight(
+  configuration: NetSightConfiguration(
+    navigatorKey: navigatorKey,
+    consoleLogging: NetSightConsoleLogConfig(
+      enabled: true,
+      printRequestHeaders: true,
+      printRequestBody: true,
+      printResponseHeaders: true,
+      printResponseBody: true,
+      maxBodyLength: 2000,
+    ),
+    redactedHeaders: {'authorization', 'cookie'},
+    redactedBodyKeys: {'password', 'token'},
+  ),
+);
+```
+
+Each completed call is printed through `debugPrint` in a boxed format with the
+method, URL, status, duration, and the enabled header/body sections. JSON
+bodies are pretty-printed and truncated at `maxBodyLength` characters (a value
+of `0` or less prints the whole body).
+
+## Copy and search
+
+Call details has per-section copy buttons and an app-bar Copy menu for the full
+URL, base URL, endpoint, cURL command, request, response, and entire call.
+Copied text omits sections hidden at capture time or from the Settings page.
+The request and response tabs also have a search icon that highlights
+case-insensitive matches across all visible fields (headers, query parameters,
+cookies, form data, status, and JSON or plain-text bodies), with a match count
+and next/previous navigation. Hidden sections are never searched.
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
