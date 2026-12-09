@@ -8,12 +8,10 @@ class ShareProvider {
     required String subject,
     Rect? sharePositionOrigin,
   }) async {
-    await SharePlus.instance.share(
-      ShareParams(
-        text: text,
-        subject: subject,
-        sharePositionOrigin: sharePositionOrigin,
-      ),
+    await Share.share(
+      text,
+      subject: subject,
+      sharePositionOrigin: sharePositionOrigin,
     );
   }
 }

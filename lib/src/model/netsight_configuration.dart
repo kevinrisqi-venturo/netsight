@@ -21,8 +21,8 @@ class NetSightConfiguration extends Equatable {
   /// Styled with NetSight colors: green for successes, orange for in-flight requests, and red for errors.
   final bool showOverlayBubble;
 
-  /// Should inspector be opened on device shake (works only with physical
-  /// with sensors). Default value is true.
+  /// Has no effect in this variant: shake detection was removed together with
+  /// the `sensors_plus` dependency. Kept so existing call sites still compile.
   final bool showInspectorOnShake;
 
   /// Directionality of app. Directionality of the app will be used if set to

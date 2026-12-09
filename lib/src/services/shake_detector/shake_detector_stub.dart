@@ -1,8 +1,9 @@
 /// Callback for phone shakes
 typedef PhoneShakeCallback = void Function();
 
-/// No-op ShakeDetector for platforms that don't support accelerometer sensors
-/// (e.g. Windows, Linux, macOS).
+/// No-op ShakeDetector. This compat variant does not depend on `sensors_plus`,
+/// so shake-to-open is unavailable on every platform; open the inspector with
+/// `NetSightOverlayButton` or `NetSight.showInspector()` instead.
 class ShakeDetector {
   final PhoneShakeCallback? onPhoneShake;
   final double shakeThresholdGravity;

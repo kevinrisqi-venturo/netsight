@@ -1,3 +1,17 @@
+## 1.1.1-compat.1
+
+Compatibility variant for apps that cannot move to the latest plugin majors.
+Not a replacement for 1.1.1; it trades two features for a smaller dependency set.
+
+- Removed `sensors_plus`: shake-to-open is gone (`showInspectorOnShake` is kept
+  but is a no-op). Use `NetSightOverlayButton` or `NetSight.showInspector()`.
+- Removed `open_file`: the export success dialog no longer has a "View file"
+  button on Android.
+- Removed the unused `cupertino_ui` dependency.
+- Lowered constraints: `share_plus ^10.1.4` (uses `Share.share`),
+  `permission_handler ^11.4.0`, `package_info_plus >=9.0.0 <11.0.0`,
+  `xml >=6.6.1 <8.0.0`, `dio ^5.7.0`.
+
 ## 1.1.1
 
 - Widened `equatable` to `>=2.0.7 <4.0.0` so apps that pin generators on

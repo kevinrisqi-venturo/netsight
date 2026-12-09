@@ -3,7 +3,6 @@
 import 'package:netsight/src/core/netsight_core.dart';
 import 'package:netsight/src/export/har_exporter.dart';
 import 'package:netsight/src/export/text_exporter.dart';
-import 'package:netsight/src/utils/operating_system.dart';
 import 'package:netsight/src/model/export_format.dart';
 import 'package:netsight/src/model/export_result.dart';
 import 'package:netsight/src/model/netsight_http_call.dart';
@@ -22,7 +21,6 @@ import 'package:netsight/src/ui/calls_list/widget/logs_screen.dart';
 import 'package:netsight/src/ui/calls_list/widget/timeline_screen.dart';
 import 'package:netsight/src/ui/common/theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:open_file/open_file.dart';
 
 /// Page which displays list of calls caught by NetSight. It displays tab view
 /// where calls and logs can be inspected. It allows to sort calls, delete calls
@@ -287,11 +285,6 @@ class _NetSightCallsListPageState extends State<CallsListPage>
         description: context
             .i18n(TranslationKey.saveSuccessDescription)
             .replaceAll("[path]", result.path!),
-        secondButtonTitle: OperatingSystem.isAndroid
-            ? context.i18n(TranslationKey.saveSuccessView)
-            : null,
-        secondButtonAction: () =>
-            OperatingSystem.isAndroid ? OpenFile.open(result.path!) : null,
       );
     } else {
       final [String title, String description] = switch (result.error) {
