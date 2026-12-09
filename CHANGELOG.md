@@ -1,3 +1,8 @@
+## 1.1.1
+
+- Widened `equatable` to `>=2.0.7 <4.0.0` so apps that pin generators on
+  equatable 2 (for example `envied_generator`) can resolve.
+
 ## 1.1.0
 
 - Added `NetSightOverlayButton`, a draggable floating button to place in a
