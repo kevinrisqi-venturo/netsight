@@ -15,7 +15,6 @@ dependencies:
   equatable: ">=2.0.7 <4.0.0"
   package_info_plus: ">=9.0.0 <11.0.0"
   path_provider: ^2.1.5
-  permission_handler: ^11.4.0
   rxdart: ^0.28.0
   share_plus: ^10.1.4
   url_launcher: ^6.3.2

@@ -1,24 +1,10 @@
-import 'package:netsight/src/utils/operating_system.dart';
-import 'package:permission_handler/permission_handler.dart';
-
+/// Storage permission gate. This compat variant never requests a runtime
+/// permission: exports are written to the app's own directory, which needs none
+/// on Android or iOS. Kept as a stub so [ExportService] is unchanged.
 class PermissionService {
-  /// Returns current storage permission status. Checks permission for iOS
-  /// For other platforms it returns true.
-  static Future<bool> getPermissionStatus() async {
-    if (OperatingSystem.isIOS) {
-      return Permission.storage.status.isGranted;
-    } else {
-      return true;
-    }
-  }
+  /// Always true: no permission is needed for app-private storage.
+  static Future<bool> getPermissionStatus() async => true;
 
-  /// Requests permissions for storage for iOS. For other platforms it doesn't
-  /// make any action and returns true.
-  static Future<bool> requestPermission() async {
-    if (OperatingSystem.isIOS) {
-      return Permission.storage.request().isGranted;
-    } else {
-      return true;
-    }
-  }
+  /// Always true and never shows a permission dialog.
+  static Future<bool> requestPermission() async => true;
 }

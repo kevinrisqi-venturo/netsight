@@ -7,11 +7,13 @@ Not a replacement for 1.1.1; it trades two features for a smaller dependency set
   but is a no-op). Use `NetSightOverlayButton` or `NetSight.showInspector()`.
 - Removed `open_file`: the export success dialog no longer has a "View file"
   button on Android.
+- Removed `permission_handler`: the package never requests a runtime permission
+  (iOS storage permission was only used for export and is not needed for
+  app-private files).
 - Removed the unused `cupertino_ui` dependency, and swapped `material_ui` for
   `package:flutter/material.dart` (Material still ships with Flutter 3.47);
   `material_ui` pulls `flutter_localizations` and `intl ^0.20.3`.
-- Lowered constraints: `share_plus ^10.1.4` (uses `Share.share`),
-  `permission_handler ^11.4.0`, `package_info_plus >=9.0.0 <11.0.0`,
+- Lowered constraints: `share_plus ^10.1.4` (uses `Share.share`), `package_info_plus >=9.0.0 <11.0.0`,
   `xml >=6.6.1 <8.0.0`, `dio ^5.7.0`.
 
 ## 1.1.1
