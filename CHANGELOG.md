@@ -1,4 +1,4 @@
-## Unreleased
+## 1.2.0
 
 - Added `NetSightVisibilityConfig` to discard request, response, and overview
   sections at capture time, before calls reach storage, exports, sharing, or
