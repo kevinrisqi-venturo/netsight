@@ -1,3 +1,32 @@
+## 1.2.0-compat.1
+
+- Compat variant of 1.2.0 for apps on older plugin majors (see 1.1.1-compat.1).
+
+## 1.2.0
+
+- Added `NetSightVisibilityConfig` to discard request, response, and overview
+  sections at capture time, before calls reach storage, exports, sharing, or
+  cURL output.
+- Added an inspector Settings page with runtime visibility switches; capture
+  time hidden sections are locked.
+- Added calls-list filtering by HTTP method, status group, and duplicates.
+  Filters combine with search and sort, show an active summary with a clear
+  action, and display an empty state when nothing matches.
+- Logger inserts logs in timestamp order without re-sorting, emits a new
+  unmodifiable list on every change, and gained `d`/`i`/`w`/`e` helpers plus an
+  optional `tag` on `NetSightLog`.
+- Logger tab gained multi-select level chips, case-insensitive search with
+  highlighted matches, a visible/total count, clear/copy/share/auto-scroll
+  actions, tag labels and per-entry copy buttons.
+- Added opt-in `NetSightConsoleLogConfig` (`consoleLogging`) that prints
+  redacted completed HTTP calls to the debug console in a boxed format.
+- Added per-section copy buttons and an app-bar Copy menu in call details;
+  copied text omits hidden sections. Request and response tabs gained
+  case-insensitive search across all visible fields with match counts and
+  next/previous navigation; hidden sections are not searched.
+- Query strings are now stripped from stored URLs/endpoints when query
+  parameters are hidden at capture time.
+
 ## 1.1.1-compat.1
 
 Compatibility variant for apps that cannot move to the latest plugin majors.
